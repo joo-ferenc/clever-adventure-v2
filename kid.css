@@ -1,0 +1,70 @@
+/* ===== Clever Adventure 2.0 – everything looks drawn with crayons on paper ===== */
+body { background-color: #FBF6EA !important; background-image: radial-gradient(rgba(150,120,80,0.09) 1px, transparent 1.3px) !important; background-size: 7px 7px !important; }
+/* A crayon box: scribbled fill (paper shows between the strokes) and a wobbly crayon outline.
+   --c = fill colour, --l = line colour, --a = stroke angle. */
+.bigbtn, .choice, .card, .picbtn, .pill2, .calmchip, .hero, .lvl, .bubble, .exitbtn, .roundbtn, .pill, .section, .tile, .calmbtn, .spk, .dialog, .notime, .listen {
+  position: relative; isolation: isolate; background: transparent !important; box-shadow: none !important; border-color: transparent !important;
+}
+.bigbtn::before, .choice::before, .card::before, .picbtn::before, .pill2::before, .calmchip::before, .hero::before, .lvl::before, .bubble::before,
+.exitbtn::before, .roundbtn::before, .pill::before, .section::before, .tile::before, .calmbtn::before, .spk::before, .dialog::before, .notime::before, .listen::before {
+  content: ''; position: absolute; inset: 3px; border-radius: inherit; z-index: -1; pointer-events: none;
+  border: 3.5px solid var(--l, #C9B99A);
+  background: var(--c, #FFFFFF);
+  filter: url(#cr);
+}
+/* white cards: paper-white with a soft pencil line */
+.choice, .card, .picbtn, .pill2, .hero, .bubble, .exitbtn, .roundbtn, .section, .dialog { --c: #FFFEF8; --l: #CDBFA3; }
+.choice::before, .card::before, .hero::before, .bubble::before, .section::before, .dialog::before { background: #FFFEF8; }
+.choice { border-width: 0 !important; }
+.choice.ok { --l: #2E7D32; } .choice.ok::before { background: #C8E6C9; border-width: 5px; }
+.choice.bad { --l: #E53935; }
+.bigbtn { --l: color-mix(in srgb, var(--c) 60%, #000); color: color-mix(in srgb, var(--c) 45%, #000) !important; }
+.bigbtn::before { background: var(--c); }
+.lvl { --c: #D1C4E9; --l: #7E57C2; }
+.calmchip { --c: #F8BBD0; --l: #C2185B; }
+.colorchip { --c: #FFE082; --l: #F9A825; color: #E65100 !important; }
+.spk { --c: #FFE0B2; --l: #FB8C00; }
+.pill { --c: #FFFFFF; --l: #7E57C2; } .pill.on { --c: #B39DDB; color: #4527A0 !important; }
+.calmbtn { --c: #FFF59D; --l: #F9A825; }
+.notime { --c: #C8E6C9; --l: #43A047; }
+.listen { --c: #FFE082; --l: #F9A825; }
+.tile { --c: #FFE0B2; --l: #E65100; color: #37474F !important; }
+.picbtn.dim::before, .picbtn[style*="opacity"]::before { --c: #ECEFF1; }
+/* worlds: a soft coloured crayon wash behind each row */
+.world { position: relative; isolation: isolate; background: transparent !important; }
+.world::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 26px; border: 3px solid transparent;
+  background: var(--wc, #FFE9D2); filter: url(#cr); }
+.wtitle h2 { font-size: 21px !important; letter-spacing: .3px; }
+.gpic { box-shadow: none !important; border-radius: 0 !important; }
+/* time lines drawn with a green crayon */
+.topline { background: transparent !important; height: 9px !important; }
+.topline::after, .slimtime .track::after { content: ''; }
+.topline, .slimtime .track { background-color: #D7CCC8 !important; background-image: none !important; filter: url(#cr); }
+.topline .fill, .slimtime .fill { background-image: none !important; border-radius: 6px; }
+.path .dot { border-style: dashed; }
+.path .link { filter: url(#cr); height: 5px; }
+.overlay { background: rgba(80,60,30,.35) !important; }
+/* numbers, letters and titles written with a crayon */
+.choice .item .num, .choice .item .let, .title, .h2, .wtitle h2, .lvl { filter: url(#cr); }
+/* any box that had a plain colour gets the same colour as crayon scribbles with a darker crayon edge */
+.kdbg { position: relative; isolation: isolate; background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+.kdbg::before { content: ''; position: absolute; inset: 2px; border-radius: inherit; z-index: -1; pointer-events: none;
+  border: 3px solid color-mix(in srgb, var(--c) 60%, #000);
+  background: var(--c); filter: url(#cr); }
+.world.kdbg::before { border-color: transparent; background: var(--c); }
+/* ===== Clever Kréta: the game's own crayon handwriting – titles, buttons, names, numbers and letters.
+   Long task texts in the bubble stay in Baloo 2, they are easier to read. ===== */
+@font-face { font-family: 'Clever Kreta'; src: url('fonts/cleverkreta-Bold.woff') format('woff'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Clever Kreta'; src: url('fonts/cleverkreta-ExtraBold.woff') format('woff'); font-weight: 800 900; font-display: swap; }
+.title, .h2, .wtitle h2, .bigbtn, .lvl, .gname, .calmchip, .exitbtn, .pill2 b, .hero .hi, .tlabel, .pill, .tile .t,
+.choice .item .num, .choice .item .let, .choice .item .lb, .version, .dialog button {
+  font-family: 'Clever Kreta', 'Baloo 2', sans-serif !important;
+}
+.gname { font-size: 14px; }
+.title { letter-spacing: .5px; }
+.bubble .btxt { font-family: 'Baloo 2', sans-serif; }
+.bigbox { position: relative; isolation: isolate; background: transparent !important; box-shadow: none !important; transform: rotate(-2deg); }
+.bigbox::before { content: ''; position: absolute; inset: 3px; border-radius: inherit; z-index: -1; background: #FFFEF8; border: 3.5px solid #CDBFA3; filter: url(#cr); }
+.bigbox::after { content: ''; position: absolute; top: -9px; left: 50%; width: 46px; height: 15px; margin-left: -23px; background: rgba(255,214,102,.8); transform: rotate(-5deg); }
+.bigbox .item .num, .bigbox .item .let, .bigbox .item .q { font-family: 'Clever Kreta', 'Baloo 2', sans-serif !important; filter: url(#cr); }
+.choice .item .lb { text-transform: none; }

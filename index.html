@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clever Adventure">
+<meta name="theme-color" content="#B3E5FC">
+<title>Clever Adventure</title>
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="kid.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="cr" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">
+<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+<div id="app"></div>
+<script src="logic.js"></script>
+<script src="pics.js"></script>
+<script src="core.js"></script>
+<script src="screens.js"></script>
+<script src="gamehost.js"></script>
+<script src="games1.js"></script>
+<script src="games2.js"></script>
+<script src="games3.js"></script>
+<script src="board.js"></script>
+<script src="autofill.js"></script>
+<script src="coloring.js"></script>
+<script>
+  Speech.init();
+  startPictures();
+  Store.cleanOldTime();
+  startClock();
+  showSplash();
+</script>
+</body>
+</html>
