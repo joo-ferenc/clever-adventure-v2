@@ -330,8 +330,9 @@ GAME_UIS.story = (r, ctx, area, scope) => {
 // ---------------------------------------------------------------- ice cream shop
 function iceSvg(ice, w, hh) {
   const D = data();
-  const r = Math.min(w * 0.2, hh * 0.135), cx = w / 2;
-  const base = ice.holder === 'CONE' ? hh * 0.56 : ice.holder === 'CUP' ? hh * 0.62 : hh * 0.85;
+  const r = Math.min(w * 0.2, hh * 0.12), cx = w / 2;
+  // Room for 3 scoops and the topping above the rim, and the cone/cup below it.
+  const base = ice.holder ? hh / 2 + r * 0.9 : hh * 0.85;
   const sy = i => base - r * 0.55 - i * r * 1.3;
   let s = `<svg width="${w}" height="${hh}" viewBox="0 0 ${w} ${hh}" xmlns="http://www.w3.org/2000/svg">`;
   // The app's own pictures of the empty cone and cup (tightly cropped), drawn like in the app.
@@ -380,7 +381,7 @@ GAME_UIS.ice = (r, ctx, area, scope) => {
   const hearts = h('div', { style: { position: 'absolute', left: '50%', top: '-10px', transform: 'translateX(-50%)', fontSize: '24px', opacity: 0, transition: 'all 1.2s', whiteSpace: 'nowrap' } }, '💖💖💖');
   const bubble = h('div', { class: 'center', style: { width: '104px', height: '104px', borderRadius: '22px', background: '#fff', border: '3px solid #FF80AB', boxShadow: '0 3px 8px #0002', flexDirection: 'column', cursor: 'pointer', flex: 'none' }, onclick: () => { if (!free) ctx.repeatPrompt(); } });
   const toggle = h('div', { class: 'center press', style: { flexDirection: 'column', borderRadius: '16px', padding: '6px 10px', cursor: 'pointer', flex: 'none' } });
-  const build = h('div', { class: 'center', style: { flex: 1, minHeight: 0, width: '100%' } });
+  const build = h('div', { class: 'center', style: { flex: 1, minHeight: 0, width: '100%', overflow: 'hidden' } });
   const drawTop = () => {
     customerEl.firstChild ? customerEl.firstChild.textContent = free ? '🦄' : r.customer : customerEl.append(h('span', null, free ? '🦄' : r.customer));
     customerEl.append(hearts);
