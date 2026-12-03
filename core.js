@@ -1,7 +1,7 @@
 'use strict';
 // Clever Adventure – web version. Task generators and texts come from the Android app's Kotlin code (logic.js).
 const API = logic.hu.feri.cleveradventure;
-const APP_VERSION = '2.2.0';
+const APP_VERSION = '2.2.2';
 
 // ---------------------------------------------------------------- helpers
 function h(tag, props, ...kids) {
@@ -308,7 +308,7 @@ const ColorHint = {
 };
 let colorHintAt = 0;   // when the hint of this start began (0 = no hint now)
 function colorHintText() {
-  return T('Nézd csak, a sárga gomb! Ha megnyomod, kifestheted a játék képeit!', 'Schau mal, der gelbe Knopf! Wenn du draufdrückst, kannst du die Bilder vom Spiel anmalen!', 'Look, the yellow button! Tap it to colour the pictures of the game!');
+  return T('Látod a sárga gombot? Ha megnyomod, kifestheted a játék képeit!', 'Siehst du den gelben Knopf? Wenn du draufdrückst, kannst du die Bilder vom Spiel anmalen!', 'Do you see the yellow button? Tap it to colour the pictures of the game!');
 }
 function calmChip(onclick) {
   return h('button', { class: 'calmchip', onclick }, picOrEmoji('lufi', '🎈', 26), T('Nyugi-lufi', 'Ruhe-Ballon', 'Calm balloon'));

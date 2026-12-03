@@ -70,7 +70,6 @@ function showHome() {
     }
     // The coloring hint: after the hello (~2.5 s) the button pulses with a ring and a hand taps it for ~6 s,
     // then it only pulses slowly until the child goes somewhere.
-    const hintTextEl = h('div', { class: 'hinttext', style: { display: 'none' } }, colorHintText());
     let mascotRef = null;
     const hintFx = b => {
       if (!colorHintAt) return;
@@ -78,7 +77,6 @@ function showHome() {
       const phase = () => {
         const t = Date.now() - colorHintAt;
         if (t < 2500) { scope.later(2500 - t, phase); return; }
-        hintTextEl.style.display = '';
         if (t < 8500) {
           b.classList.add('hint'); if (!hand.parentNode) b.append(hand);
           if (mascotRef) mascotRef.classList.add('look');
@@ -101,7 +99,7 @@ function showHome() {
     const hero = col => h('div', { class: 'hero' + (col ? ' col' : '') },
       (mascotRef = mascotEl(col ? 96 : 64)),
       h('div', { class: 'col', style: { flex: 1, gap: '4px', alignItems: col ? 'center' : 'flex-start', minWidth: 0, width: col ? '100%' : 'auto' } },
-        appTitle(22), h('div', { class: 'hi', onclick: () => Speech.say(greet) }, greet), hintTextEl, slimTimeBar()));
+        appTitle(22), h('div', { class: 'hi', onclick: () => Speech.say(greet) }, greet), slimTimeBar()));
     const tileSize = wide ? 76 : innerWidth >= 600 ? 96 : 84;
     const worlds = () => WORLDS.map(w => worldSection(w, tileSize));
     if (wide) {
