@@ -63,8 +63,30 @@ function showHome() {
     const p = Store.current;
     if (welcomedFor !== p.id) {
       welcomedFor = p.id;
-      scope.later(300, () => Speech.say(p.name ? TF('Szia, {0}! Mit játsszunk?', 'Hallo {0}! Was spielen wir?', 'Hi {0}! What shall we play?', p.name) : data().texts.welcome));
+      const hello = p.name ? TF('Szia, {0}! Mit játsszunk?', 'Hallo {0}! Was spielen wir?', 'Hi {0}! What shall we play?', p.name) : data().texts.welcome;
+      colorHintAt = 0;
+      if (ColorHint.due(p.id) && Store.remaining() > 0) { ColorHint.shown(p.id); colorHintAt = Date.now(); }
+      scope.later(300, () => colorHintAt ? Speech.sayParts([[hello, L()], [colorHintText(), L()]]) : Speech.say(hello));
     }
+    // The coloring hint: after the hello (~2.5 s) the button pulses with a ring and a hand taps it for ~6 s,
+    // then it only pulses slowly until the child goes somewhere.
+    const hintTextEl = h('div', { class: 'hinttext', style: { display: 'none' } }, colorHintText());
+    let mascotRef = null;
+    const hintFx = b => {
+      if (!colorHintAt) return;
+      const hand = h('span', { class: 'hinthand' }, picOrEmoji('mutato_kez', '👆', 44));
+      const phase = () => {
+        const t = Date.now() - colorHintAt;
+        if (t < 2500) { scope.later(2500 - t, phase); return; }
+        hintTextEl.style.display = '';
+        if (t < 8500) {
+          b.classList.add('hint'); if (!hand.parentNode) b.append(hand);
+          if (mascotRef) mascotRef.classList.add('look');
+          scope.later(8500 - t, phase);
+        } else { b.classList.add('hint', 'calm'); hand.remove(); }
+      };
+      phase();
+    };
     // The new look: a calm header, a greeting card and three worlds of seven games.
     const wide = innerWidth > innerHeight * 1.15;
     const greet = p.name ? TF('Szia, {0}! Mit játsszunk?', 'Hallo {0}! Was spielen wir?', 'Hi {0}! What shall we play?', p.name) : data().texts.welcome;
@@ -77,21 +99,21 @@ function showHome() {
       h('div', { class: 'spacer' }),
       picButton('beallitasok', '⚙️', () => parentGate(showParent), 40, true, T('Szülők', 'Eltern', 'Parents')));
     const hero = col => h('div', { class: 'hero' + (col ? ' col' : '') },
-      mascotEl(col ? 96 : 64),
+      (mascotRef = mascotEl(col ? 96 : 64)),
       h('div', { class: 'col', style: { flex: 1, gap: '4px', alignItems: col ? 'center' : 'flex-start', minWidth: 0, width: col ? '100%' : 'auto' } },
-        appTitle(22), h('div', { class: 'hi', onclick: () => Speech.say(greet) }, greet), slimTimeBar()));
+        appTitle(22), h('div', { class: 'hi', onclick: () => Speech.say(greet) }, greet), hintTextEl, slimTimeBar()));
     const tileSize = wide ? 76 : innerWidth >= 600 ? 96 : 84;
     const worlds = () => WORLDS.map(w => worldSection(w, tileSize));
     if (wide) {
       root.append(h('div', { class: 'screen', style: { flexDirection: 'row', gap: '14px', maxWidth: '1100px' } },
         h('div', { class: 'col', style: { width: '260px', flex: 'none', gap: '12px', alignItems: 'stretch' } },
-          topBar(46), hero(true), h('div', { class: 'col', style: { gap: '10px' } }, colorChip(), calmChip(showCalm))),
+          topBar(46), hero(true), h('div', { class: 'col', style: { gap: '10px' } }, colorChip(hintFx), calmChip(showCalm))),
         h('div', { class: 'grow scroll col', style: { gap: '12px', alignItems: 'stretch' } }, worlds(), exitButton(askExit), h('div', { style: { height: '6px', flex: 'none' } }))));
     } else {
       root.append(h('div', { class: 'screen' },
         h('div', { class: 'grow scroll col', style: { gap: '12px', alignItems: 'stretch' } },
           topBar(52), hero(false),
-          h('div', { style: { display: 'flex', justifyContent: 'flex-end', gap: '8px', flexWrap: 'wrap' } }, colorChip(), calmChip(showCalm)),
+          h('div', { style: { display: 'flex', justifyContent: 'flex-end', gap: '8px', flexWrap: 'wrap' } }, colorChip(hintFx), calmChip(showCalm)),
           worlds(), h('div', { style: { height: '4px', flex: 'none' } }), exitButton(askExit), h('div', { style: { height: '8px', flex: 'none' } }))));
     }
   }, { counts: true });

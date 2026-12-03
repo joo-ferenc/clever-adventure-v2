@@ -1,7 +1,7 @@
 'use strict';
 // Clever Adventure – web version. Task generators and texts come from the Android app's Kotlin code (logic.js).
 const API = logic.hu.feri.cleveradventure;
-const APP_VERSION = '2.1.8';
+const APP_VERSION = '2.2.0';
 
 // ---------------------------------------------------------------- helpers
 function h(tag, props, ...kids) {
@@ -196,7 +196,7 @@ const OwnPics = {
     for (const k of await ColorDB.keys(pid + '/')) { const v = await ColorDB.get(k); if (v && v.icon && v.thumb) m.set(k.slice(String(pid).length + 1), v.thumb); }
     this.icons = m; this.pid = pid;
   },
-  async forget(pid) { for (const k of await ColorDB.keys(pid + '/')) await ColorDB.del(k); if (this.pid === pid) this.pid = null; },
+  async forget(pid) { for (const k of [...await ColorDB.keys(pid + '/'), ...await ColorDB.keys('rajz/' + pid + '/')]) await ColorDB.del(k); if (this.pid === pid) this.pid = null; },
 };
 function picSrc(name) { return OwnPics.icons.get(name) || 'kepek/' + name + '.webp'; }
 function picImg(name, cls) {
@@ -292,8 +292,23 @@ function playerPill(onclick) {
   return h('button', { class: 'pill2', onclick }, h('span', { class: 'pillav' }, Store.current.avatar), picOrEmoji('csillag', '⭐', 22), h('b', null, String(Store.stars)));
 }
 /** Yellow chip next to the calm balloon: straight to the colouring album, where the child paints the game's pictures. */
-function colorChip() {
-  return h('button', { class: 'calmchip colorchip', onclick: () => showColorAlbum() }, picOrEmoji('jatek_szinezo', '🎨', 28), T('Fesd ki a játékot!', 'Mal das Spiel an!', 'Colour the game!'));
+function colorChip(hint = null) {
+  const b = h('button', { class: 'calmchip colorchip', onclick: () => { ColorHint.done(Store.current.id); colorHintAt = 0; showColorAlbum(); } },
+    picOrEmoji('jatek_szinezo', '🎨', 28), T('Fesd ki a játékot!', 'Mal das Spiel an!', 'Colour the game!'));
+  if (hint) hint(b);
+  return b;
+}
+// Helper on the home screen: the first 3 starts of a player (until the child taps the yellow button once)
+// the mascot says where the colouring is, the button pulses and a little hand taps on it.
+const ColorHint = {
+  due(id) { return !LS.get(Store.k('chint_done', id), false) && LS.get(Store.k('chint_n', id), 0) < 3; },
+  shown(id) { LS.set(Store.k('chint_n', id), LS.get(Store.k('chint_n', id), 0) + 1); },
+  done(id) { LS.set(Store.k('chint_done', id), true); },
+  reset(id) { LS.del(Store.k('chint_n', id)); LS.del(Store.k('chint_done', id)); },
+};
+let colorHintAt = 0;   // when the hint of this start began (0 = no hint now)
+function colorHintText() {
+  return T('Nézd csak, a sárga gomb! Ha megnyomod, kifestheted a játék képeit!', 'Schau mal, der gelbe Knopf! Wenn du draufdrückst, kannst du die Bilder vom Spiel anmalen!', 'Look, the yellow button! Tap it to colour the pictures of the game!');
 }
 function calmChip(onclick) {
   return h('button', { class: 'calmchip', onclick }, picOrEmoji('lufi', '🎈', 26), T('Nyugi-lufi', 'Ruhe-Ballon', 'Calm balloon'));
@@ -405,6 +420,7 @@ let current = { name: null, scope: new Scope() };
 const app = () => document.getElementById('app');
 /** counts: does play time run on this screen? */
 function go(name, render, opts = {}) {
+  if (name !== 'home') colorHintAt = 0;
   current.scope.end();
   Speech.stop();
   const scope = new Scope();
@@ -425,7 +441,7 @@ function checkShape() {
   const sizeChanged = Math.abs(innerWidth - lastW) > 40 || Math.abs(innerHeight - lastH) > 160;
   if (current.name === 'game') {
     if (redrawGame && gameWide !== null && gameWide !== isWide()) redrawGame();
-  } else if (['home', 'album', 'calbum', 'color'].includes(current.name) && sizeChanged) go(current.name, current.render, current.opts);
+  } else if (['home', 'album', 'calbum', 'color', 'draw', 'drawings'].includes(current.name) && sizeChanged) go(current.name, current.render, current.opts);
   if (sizeChanged || current.name === 'game') { lastW = innerWidth; lastH = innerHeight; }
 }
 function onShapeEvent() {

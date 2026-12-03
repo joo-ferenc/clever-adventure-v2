@@ -5,7 +5,7 @@ const GAME_UIS = {}; // type -> function(round, ctx, area, scope)
 
 function startGame(id) {
   if (id === 'BOARD') return showBoard();
-  if (id === 'COLORING') return showColorAlbum();
+  if (id === 'COLORING') return showDrawing();
   if (id === 'WORDS') return foreignPicker(f => runGame(id, null, f));
   if (game(id).difficulty) return difficultyPicker(id, band => runGame(id, band, null));
   runGame(id, null, null);

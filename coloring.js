@@ -5,7 +5,7 @@
 // instead of its own picture (game tiles, cards, avatars ...), for this player only.
 
 // album order: the games (in the order of the home screen), feelings, animals, fruits, plants, food, things
-const KIFESTO = ["jatek_szamolas", "jatek_betuk", "jatek_vonal", "jatek_formak", "jatek_sorrend", "jatek_idegen", "jatek_erzesek", "jatek_gondolkodo", "jatek_memoria", "jatek_hianyzo", "jatek_kulonbseg", "jatek_kirako", "jatek_labirintus", "jatek_tortenet", "jatek_robot", "jatek_golyopalya", "jatek_fagyi", "jatek_szelektiv", "jatek_vilag", "jatek_tarsas", "jatek_szinezo", "kabala", "arc_alszik", "arc_asit", "arc_duhos", "arc_feszeng", "arc_finom", "arc_gondolkodik", "arc_ijedt", "arc_kotes", "arc_lehangolt", "arc_meglepett", "arc_morcos", "arc_mosoly", "arc_nevet", "arc_nyugodt", "arc_olel", "arc_sikit", "arc_sir", "arc_szomoru", "arc_vidam", "arc_vigyor", "arc_zavarban", "melylegzes", "bagoly", "balna", "barany", "beka", "csibe", "delfin", "dino", "eger", "egyszarvu", "elefant", "farkas", "flamingo", "hal", "hangya", "hernyo", "kacsa", "kakas", "katica", "kecske", "kenguru", "kigyo", "kikelo_csibe", "koala", "krokodil", "kutya", "kutya_egesz", "lo", "maci", "macska", "madar", "majom", "majom_egesz", "majom_szem", "malac", "mancs", "mehecske", "mokus", "nyuszi", "oroszlan", "panda", "papagaj", "pillango", "pingvin", "pok", "polip", "rak", "roka", "sarkany", "sas", "sun", "tehen", "tehen_fej", "teknos", "teve", "trex", "tropusi_hal", "tyuk", "vizilo", "zebra", "zsiraf", "alma", "afonya", "ananasz", "banan", "barack", "citrom", "cseresznye", "eper", "gorogdinnye", "kivi", "korte", "narancs", "szolo", "zold_alma", "gomba", "gesztenye", "paradicsom", "repa", "krumpli", "bambusz", "pisztacia", "vanilia", "nap", "nap_arc", "napfelkelte", "hold", "felho", "eso", "havazas", "szel", "szivarvany", "csepp", "hoember", "csira", "noveny", "fa", "fenyo", "level", "falevelek", "napraforgo", "rozsa", "sarga_virag", "kaktusz", "tengerpart", "fuvas", "kenyer", "keksz", "fank", "fagyi", "csoki", "tojas", "tukortojas", "sajt", "tej", "tea", "leves", "tal_kanallal", "musli", "mez", "palacsinta", "pizza", "muffin", "suti", "torta", "nyaloka", "csokidarabok", "cukorszoras", "tolcser", "tolcser_alap", "kehely", "fagyikehely", "csillag", "lufi", "konyv", "haz", "homokora", "nagyito", "hallgato", "bohoc", "beallitasok", "kilepes", "cel_zaszlo"];
+const KIFESTO = ["jatek_szamolas", "jatek_betuk", "jatek_vonal", "jatek_formak", "jatek_sorrend", "jatek_idegen", "jatek_erzesek", "jatek_gondolkodo", "jatek_memoria", "jatek_hianyzo", "jatek_kulonbseg", "jatek_kirako", "jatek_labirintus", "jatek_tortenet", "jatek_robot", "jatek_golyopalya", "jatek_fagyi", "jatek_szelektiv", "jatek_vilag", "jatek_tarsas", "jatek_szinezo", "kabala", "arc_alszik", "arc_asit", "arc_duhos", "arc_feszeng", "arc_finom", "arc_gondolkodik", "arc_ijedt", "arc_kotes", "arc_lehangolt", "arc_meglepett", "arc_morcos", "arc_mosoly", "arc_nevet", "arc_nyugodt", "arc_olel", "arc_sikit", "arc_sir", "arc_szomoru", "arc_vidam", "arc_vigyor", "arc_zavarban", "melylegzes", "baba", "gyerek", "felnott", "beszed", "integet", "futo", "uszo", "furdo_fiu", "torolkozo", "kezfogas", "mutato_kez", "szem", "ful", "orr", "szaj", "lab", "bagoly", "balna", "barany", "beka", "csibe", "delfin", "dino", "eger", "egyszarvu", "elefant", "farkas", "flamingo", "hal", "hangya", "hernyo", "kacsa", "kakas", "katica", "kecske", "kenguru", "kigyo", "kikelo_csibe", "koala", "krokodil", "kutya", "kutya_egesz", "lo", "maci", "macska", "madar", "majom", "majom_egesz", "majom_szem", "malac", "mancs", "mehecske", "mokus", "nyuszi", "oroszlan", "panda", "papagaj", "pillango", "pingvin", "pok", "polip", "rak", "roka", "sarkany", "sas", "sun", "tehen", "tehen_fej", "teknos", "teve", "trex", "tropusi_hal", "tyuk", "vizilo", "zebra", "zsiraf", "alma", "afonya", "ananasz", "banan", "barack", "citrom", "cseresznye", "eper", "gorogdinnye", "kivi", "korte", "narancs", "szolo", "zold_alma", "gomba", "gesztenye", "paradicsom", "repa", "krumpli", "bambusz", "pisztacia", "vanilia", "nap", "nap_arc", "napfelkelte", "hold", "felho", "eso", "havazas", "szel", "vihar", "szivarvany", "csepp", "hoember", "csira", "noveny", "fa", "fenyo", "level", "falevelek", "napraforgo", "rozsa", "sarga_virag", "tulipan", "virag", "kaktusz", "tengerpart", "fuvas", "kenyer", "keksz", "fank", "fagyi", "csoki", "tojas", "tukortojas", "sajt", "tej", "tea", "leves", "tal_kanallal", "musli", "mez", "palacsinta", "pizza", "muffin", "suti", "torta", "nyaloka", "csokidarabok", "cukorszoras", "tolcser", "tolcser_alap", "kehely", "fagyikehely", "csillag", "lufi", "konyv", "haz", "homokora", "nagyito", "hallgato", "bohoc", "agy", "kad", "fogkefe", "flakon", "polo", "farmer", "rovidnadrag", "ruha", "kabat", "sal", "kesztyu", "zokni", "cipo", "bakancs", "baseballsapka", "szalmakalap", "cilinder", "napszemuveg", "bikini", "beallitasok", "kilepes", "cel_zaszlo"];
 
 // Colours: 13 base colours, each in 5 shades (very light → dark). No black: faces and eyes must stay visible.
 const HUES = [
@@ -161,17 +161,38 @@ function showColorAlbum() {
       cells[name] = { img, badge }; grid.append(cell);
     });
     // the child's own pages
-    (async () => {
+    const refreshCells = async () => {
+      for (const n in cells) { cells[n].img.src = 'kifesto/' + n + '.webp'; cells[n].badge.style.display = 'none'; }
       for (const k of await ColorDB.keys(Store.current.id + '/')) {
         const v = await ColorDB.get(k); const name = k.slice(String(Store.current.id).length + 1);
         if (scope.dead || !v || !cells[name]) continue;
         if (v.thumb) cells[name].img.src = v.thumb;
         if (v.icon) cells[name].badge.style.display = 'block';
       }
-    })();
+    };
+    refreshCells();
+    // "Colour all pictures": every page gets the ready colours and goes into the game; switched off, everything goes
+    // back to how the child left it (same rule as the parents' switches).
+    const allBtn = h('button', { class: 'calmchip colorchip', style: { flexShrink: 0 } }, '⏳');
+    let allOn = null, allBusy = false;
+    const drawAll = () => {
+      allBtn.replaceChildren(picOrEmoji(allOn ? 'pipa' : 'jatek_szinezo', allOn ? '✅' : '🎨', 26),
+        allOn ? T('Saját színek vissza', 'Eigene Farben zurück', 'My own colours back') : T('Színezd ki az összes képet!', 'Mal alle Bilder an!', 'Colour all pictures!'));
+    };
+    allIcons(Store.current.id, KIFESTO).then(v => { if (!scope.dead) { allOn = v; drawAll(); } });
+    allBtn.onclick = async () => {
+      if (allBusy || allOn == null) return;
+      allBusy = true; allBtn.replaceChildren('⏳ ' + T('Egy pillanat…', 'Einen Moment…', 'One moment…'));
+      await setAllIcons(Store.current.id, KIFESTO, !allOn, (i, n) => { if (!allOn) allBtn.replaceChildren('⏳ ' + Math.round(i / n * 100) + '%'); });
+      Speech.say(allOn ? T('Visszatettem a saját színeidet.', 'Deine eigenen Farben sind wieder da.', 'Your own colours are back.')
+        : T('Kiszíneztem az összes képet, és betettem a játékba!', 'Alle Bilder sind angemalt und im Spiel!', 'All pictures are coloured and in the game!'));
+      allOn = !allOn; allBusy = false;
+      if (!scope.dead) { drawAll(); refreshCells(); }
+    };
     root.append(h('div', { class: 'screen' },
-      h('div', { class: 'row' }, roundBtn('🏠', showHome),
-        h('div', { class: 'h2', style: { flex: 1, textAlign: 'left' }, onclick: () => Speech.say(CT.pick()) }, picOrEmoji('jatek_szinezo', '🎨', 34), ' ', CT.title())),
+      h('div', { class: 'row', style: { flexWrap: 'wrap', gap: '8px' } }, roundBtn('🏠', showHome),
+        h('div', { class: 'h2', style: { flex: 1, textAlign: 'left', minWidth: '180px' }, onclick: () => Speech.say(CT.pick()) }, picOrEmoji('jatek_szinezo', '🎨', 34), ' ', CT.title()),
+        allBtn),
       h('div', { class: 'grow scroll' }, grid)));
   }, { counts: true });
 }
@@ -346,7 +367,8 @@ function celebrate(el) {
 
 // ---------------------------------------------------------------- parent setting: all pictures coloured
 const THING_NAMES = new Set(['melylegzes', 'alma', 'afonya', 'ananasz', 'banan', 'barack', 'citrom', 'cseresznye', 'eper', 'gorogdinnye', 'kivi',
-  'gomba', 'gesztenye', 'cel_zaszlo', 'nap', 'nap_arc', 'napfelkelte', 'hold', 'felho', 'eso', 'havazas', 'szel', 'szivarvany', 'csepp', 'csira', 'noveny', 'fa', 'fenyo', 'level', 'falevelek', 'napraforgo', 'rozsa', 'sarga_virag', 'kaktusz', 'tengerpart', 'korte', 'narancs', 'szolo', 'zold_alma', 'paradicsom', 'repa', 'krumpli', 'bambusz', 'pisztacia', 'vanilia', 'tojas', 'tukortojas', 'sajt', 'tej', 'tea', 'leves', 'tal_kanallal', 'musli', 'mez', 'palacsinta', 'pizza', 'muffin', 'suti', 'torta', 'nyaloka', 'csokidarabok', 'cukorszoras', 'tolcser', 'tolcser_alap', 'kehely', 'fagyikehely', 'kenyer', 'keksz', 'fank', 'fagyi', 'csoki', 'csillag', 'lufi', 'konyv', 'haz', 'homokora', 'nagyito', 'hallgato', 'bohoc', 'beallitasok', 'kilepes']);
+  'gomba', 'gesztenye', 'cel_zaszlo', 'nap', 'nap_arc', 'napfelkelte', 'hold', 'felho', 'eso', 'havazas', 'szel', 'szivarvany', 'csepp', 'csira', 'noveny', 'fa', 'fenyo', 'level', 'falevelek', 'napraforgo', 'rozsa', 'sarga_virag', 'kaktusz', 'tengerpart', 'korte', 'narancs', 'szolo', 'zold_alma', 'paradicsom', 'repa', 'krumpli', 'bambusz', 'pisztacia', 'vanilia', 'tojas', 'tukortojas', 'sajt', 'tej', 'tea', 'leves', 'tal_kanallal', 'musli', 'mez', 'palacsinta', 'pizza', 'muffin', 'suti', 'torta', 'nyaloka', 'csokidarabok', 'cukorszoras', 'tolcser', 'tolcser_alap', 'kehely', 'fagyikehely', 'kenyer', 'keksz', 'fank', 'fagyi', 'csoki', 'csillag', 'lufi', 'konyv', 'haz', 'homokora', 'nagyito', 'hallgato', 'bohoc', 'beallitasok', 'kilepes',
+  'vihar', 'tulipan', 'virag', 'agy', 'kad', 'fogkefe', 'flakon', 'polo', 'farmer', 'rovidnadrag', 'ruha', 'kabat', 'sal', 'kesztyu', 'zokni', 'cipo', 'bakancs', 'baseballsapka', 'szalmakalap', 'cilinder', 'napszemuveg', 'bikini']);
 /** Things: the game icons, fruits, plants, food and objects. */
 const THING_PAGES = KIFESTO.filter(n => n.startsWith('jatek_') || THING_NAMES.has(n));
 /** Characters: the mascot, the animals and the faces. */
@@ -362,8 +384,10 @@ async function allIcons(pid, names) {
  * the switch made "my picture"). Switch off: everything back to how the child left it – the "auto" pages are removed
  * (empty again in the album), and only the pictures the child chose stay in the game.
  */
-async function setAllIcons(pid, names, on) {
+async function setAllIcons(pid, names, on, progress = null) {
+  let done = 0;
   for (const n of names) {
+    if (progress && done++ % 8 === 0) progress(done, names.length);
     const key = pid + '/' + n;
     let v = await ColorDB.get(key);
     if (on) {
@@ -406,5 +430,11 @@ function colouredPicturesSection(section) {
     h('div', { class: 'small' }, T('A kifestők valódi színekkel kiszínezve kerülnek a játékba. A figurák (kabala, állatok, arcok) és a tárgyak (játékikonok, gyümölcsök, ételek, tárgyak) külön kapcsolhatók, játékosonként. Amit a gyerek már maga kiszínezett, az megmarad.',
       'Die Malbilder kommen in echten Farben angemalt ins Spiel. Figuren (Maskottchen, Tiere, Gesichter) und Dinge (Spielsymbole, Obst, Essen, Gegenstände) lassen sich getrennt schalten, für jeden Spieler einzeln. Was das Kind selbst angemalt hat, bleibt erhalten.',
       'The colouring pages come into the game coloured in real-life colours. Characters (mascot, animals, faces) and things (game icons, fruit, food, objects) can be switched separately, for each player. Whatever your child coloured stays.')),
-    ...rows);
+    ...rows, hintsAgainButton());
+}
+/** Parents: show the home-screen hint about the yellow colouring button again (all players). */
+function hintsAgainButton() {
+  const b = h('button', { class: 'pill', style: { fontSize: '16px', fontWeight: 800, alignSelf: 'flex-start' } }, '💡 ' + T('Tippek újra', 'Tipps wieder zeigen', 'Show tips again'));
+  b.onclick = () => { Store.players.forEach(p => ColorHint.reset(p.id)); welcomedFor = -1; b.textContent = '✅ ' + T('Tippek újra', 'Tipps wieder zeigen', 'Show tips again'); };
+  return b;
 }

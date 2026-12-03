@@ -21934,7 +21934,7 @@ var logic = function (_) {
     GameType_STORY_instance = new GameType('STORY', 17, '\uD83D\uDCD6', new Txt('Mi t\xF6rt\xE9nt el\u0151bb?', 'Was war zuerst?', 'What came first?'), new Color(new Long(-7461718, 0)));
     GameType_ICECREAM_instance = new GameType('ICECREAM', 18, '\uD83C\uDF66', new Txt('Fagyiz\xF3', 'Eisdiele', 'Ice cream shop'), new Color(new Long(-32597, 0)));
     GameType_MARBLE_instance = new GameType('MARBLE', 19, '\uD83C\uDFA2', new Txt('Goly\xF3p\xE1lya', 'Kugelbahn', 'Marble run'), new Color(new Long(-19129, 0)));
-    GameType_COLORING_instance = new GameType('COLORING', 20, '\uD83C\uDFA8', new Txt('Sz\xEDnez\u0151', 'Malen', 'Coloring'), new Color(new Long(-19712, 0)));
+    GameType_COLORING_instance = new GameType('COLORING', 20, '\uD83C\uDFA8', new Txt('Szabad rajz', 'Freies Malen', 'Free drawing'), new Color(new Long(-19712, 0)));
   }
   var $ENTRIES_7;
   function GameType(name, ordinal, emoji, title, color) {

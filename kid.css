@@ -68,3 +68,18 @@ body { background-color: #FBF6EA !important; background-image: radial-gradient(r
 .bigbox::after { content: ''; position: absolute; top: -9px; left: 50%; width: 46px; height: 15px; margin-left: -23px; background: rgba(255,214,102,.8); transform: rotate(-5deg); }
 .bigbox .item .num, .bigbox .item .let, .bigbox .item .q { font-family: 'Clever Kreta', 'Baloo 2', sans-serif !important; filter: url(#cr); }
 .choice .item .lb { text-transform: none; }
+
+/* Coloring hint on the home screen (first starts) */
+.colorchip { position: relative; overflow: visible; }
+.colorchip.hint { animation: chipPulse 1s ease-in-out infinite; z-index: 6; }
+.colorchip.hint::after { content: ''; position: absolute; inset: -5px; border-radius: 30px; border: 4px solid #FFC107; pointer-events: none; animation: chipRing 1.3s ease-out infinite; }
+.colorchip.hint.calm { animation-duration: 2.4s; }
+.colorchip.hint.calm::after { display: none; }
+@keyframes chipPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+@keyframes chipRing { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.3); } }
+.hinthand { position: absolute; right: 10px; bottom: -32px; pointer-events: none; z-index: 5; animation: handTap .8s ease-in-out infinite; filter: drop-shadow(0 2px 2px #0003); }
+@keyframes handTap { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-4px, -14px); } }
+.hinttext { color: #E65100; font-weight: 800; font-size: 15px; text-align: center; line-height: 1.25; animation: hintIn .5s ease-out; }
+@keyframes hintIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+img.look, div.look { animation: mascotLook 1.4s ease-in-out 2; transform-origin: 50% 80%; }
+@keyframes mascotLook { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-12deg) translateY(2px); } }
