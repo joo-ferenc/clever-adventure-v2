@@ -256,7 +256,7 @@ function showDrawing(openId) {
       shadeRow.style.opacity = erasing || st.extra >= 0 ? .4 : 1;
     };
     markAll();
-    const pal = h('div', { style: { width: '100%', padding: '4px' } }, hueRow, shadeRow);
+    const pal = h('div', { style: { width: '100%', padding: '10px', boxSizing: 'border-box' } }, hueRow, shadeRow);
 
     // undo, start again, save, my drawings
     const undo = () => { const last = st.hist.pop(); if (!last) return; g.putImageData(last, 0, 0); st.dirty = true; keep(); };

@@ -37,9 +37,15 @@ function drawMPiece(g, p, s, alpha = 1) {
     g.drawImage(img, (p.c + .5) * cell - sz / 2, (p.r + .5) * cell - sz / 2, sz, sz);
     g.restore(); return;
   }
-  if (img) {
-    // the goal (cel_zaszlo) is a square picture as wide as the piece: the tray on the piece, the flag rises above it
-    const bw = d.w * C * s, bh = d.h * C * s, k = p.t === 'goal' ? bw / img.naturalWidth : Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
+  if (img && p.t === 'goal') {
+    // the goal: the flag (cel_zaszlo, colourable) stands in the middle of the tray, the tray is drawn as rails below
+    const cell = C * s, side = 1.6 * cell, cx = (p.c + 1) * cell, foot = (p.r + .95) * cell - 3 * s;
+    const top = foot - .97 * side;
+    if (p.m === -1) { g.translate(cx, 0); g.scale(-1, 1); g.translate(-cx, 0); }
+    g.drawImage(img, cx - side / 2, top, side, side);
+    g.restore(); g.save(); g.globalAlpha = alpha;
+  } else if (img) {
+    const bw = d.w * C * s, bh = d.h * C * s, k = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
     const iw = img.naturalWidth * k, ih = img.naturalHeight * k;
     const left = p.c * C * s + (bw - iw) / 2, top = p.r * C * s + (bh - ih);
     if (p.m === -1) { g.translate(left + iw / 2, 0); g.scale(-1, 1); g.translate(-(left + iw / 2), 0); }
@@ -50,10 +56,6 @@ function drawMPiece(g, p, s, alpha = 1) {
   g.lineCap = 'round';
   if (p.t === 'start') {
     g.fillStyle = M_COLORS.start; roundRect(g, Math.min(x(0), x(1)) + 1.5 * s, y(.04), C * s - 3 * s, C * .86 * s, 8 * s); g.fill();
-  } else if (p.t === 'goal') {
-    g.fillStyle = M_COLORS.basket; g.globalAlpha = .8 * alpha;
-    g.beginPath(); g.moveTo(x(.08), y(.12)); g.lineTo(x(.2), y(.95)); g.lineTo(x(1.8), y(.95)); g.lineTo(x(1.92), y(.12)); g.closePath(); g.fill();
-    g.globalAlpha = alpha;
   }
   for (const [x1, y1, x2, y2, kind] of d.segs) {
     if (kind === 'pin') {
@@ -64,7 +66,7 @@ function drawMPiece(g, p, s, alpha = 1) {
       line(g, x(.2), y(.69), x(.2), y(.98)); line(g, x(.8), y(.82), x(.8), y(.98));
       g.strokeStyle = M_COLORS.tramp; g.lineWidth = 7 * s; line(g, x(x1), y(y1), x(x2), y(y2));
     } else {
-      const col = p.t === 'goal' ? M_COLORS.basketLine : p.t === 'wall' ? '#78909C' : M_COLORS.rail, w = p.t === 'wall' ? 7 : 6;
+      const col = p.t === 'wall' ? '#78909C' : M_COLORS.rail, w = p.t === 'wall' ? 7 : 6;
       g.strokeStyle = M_COLORS.railDark; g.globalAlpha = .35 * alpha; g.lineWidth = (w + 1) * s; line(g, x(x1), y(y1) + 1.5 * s, x(x2), y(y2) + 1.5 * s);
       g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = w * s; line(g, x(x1), y(y1), x(x2), y(y2));
     }

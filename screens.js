@@ -6,7 +6,8 @@ let welcomedFor = -1;
 function showSplash() {
   go('splash', root => {
     root.append(h('div', { class: 'screen center', style: { flexDirection: 'column', gap: '18px' } },
-      mascotEl(140),
+      // the start: the mascot half coloured, a crayon colouring it (like the app icon)
+      PIC_FILES.has('kabala_festes') ? h('img', { src: 'kepek/kabala_festes.webp', alt: '', draggable: 'false', style: { width: '170px', height: '170px', objectFit: 'contain' } }) : mascotEl(140),
       appTitle(36),
       h('div', { class: 'row', style: { justifyContent: 'center' } }, UI_LANGS.map(l => h('button', {
         class: 'pill' + (l === L() ? ' on' : ''), onclick: () => { Store.lang = l; showSplash(); }
