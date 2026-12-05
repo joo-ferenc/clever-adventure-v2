@@ -1,4 +1,5 @@
 'use strict';
+const WELCOME_WAIT = 2500;  // ms after the start before the hello is spoken
 // Start, home, album, players, parents, time up, calm balloon.
 
 let welcomedFor = -1;
@@ -66,8 +67,9 @@ function showHome() {
       welcomedFor = p.id;
       const hello = p.name && !Speech.recorded(L()) ? TF('Szia, {0}! Mit játsszunk?', 'Hallo {0}! Was spielen wir?', 'Hi {0}! What shall we play?', p.name) : data().texts.welcome;
       colorHintAt = 0;
-      if (ColorHint.due(p.id) && Store.remaining() > 0) { ColorHint.shown(p.id); colorHintAt = Date.now(); }
-      scope.later(300, () => colorHintAt ? Speech.sayParts([[hello, L()], [colorHintText(), L()]]) : Speech.say(hello));
+      // let the game load properly first, then speak (the hint's animation follows the hello)
+      if (ColorHint.due(p.id) && Store.remaining() > 0) { ColorHint.shown(p.id); colorHintAt = Date.now() + WELCOME_WAIT; }
+      scope.later(WELCOME_WAIT, () => colorHintAt ? Speech.sayParts([[hello, L()], [colorHintText(), L()]]) : Speech.say(hello));
     }
     // The coloring hint: after the hello (~2.5 s) the button pulses with a ring and a hand taps it for ~6 s,
     // then it only pulses slowly until the child goes somewhere.

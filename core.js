@@ -1,7 +1,7 @@
 'use strict';
 // Clever Adventure – web version. Task generators and texts come from the Android app's Kotlin code (logic.js).
 const API = logic.hu.feri.cleveradventure;
-const APP_VERSION = '2.2.9';
+const APP_VERSION = '2.3.0';
 
 // ---------------------------------------------------------------- helpers
 function h(tag, props, ...kids) {
@@ -426,13 +426,16 @@ const Speech = {
     const token = ++this.token;
     // Safari can drop an utterance queued right after cancel(), so wait a moment when something was playing.
     const run = () => { if (token === this.token) this.playQueue(queue, opts, token); };
+    this.active = true;
     if (busy) setTimeout(run, 80); else run();
   },
   token: 0,
   audio: null,
   playQueue(queue, opts, token) {
     const seg = queue.shift();
-    if (!seg || token !== this.token) return;
+    if (token !== this.token) return;
+    if (!seg) { this.active = false; return; }
+    this.active = true;
     const next = () => { if (token === this.token) this.playQueue(queue, opts, token); };
     if (seg.file) {
       const a = new Audio(seg.file); this.audio = a;
@@ -448,7 +451,11 @@ const Speech = {
       speechSynthesis.speak(u);
     }
   },
+  active: false,
+  /** Is something being said? (a game waits for this before the next question) */
+  speaking() { return this.active || !!this.audio || (this.supported() && (speechSynthesis.speaking || speechSynthesis.pending)); },
   stopNow() {
+    this.active = false;
     if (this.audio) { try { this.audio.pause(); } catch (e) {} this.audio = null; }
     if (this.supported()) try { speechSynthesis.cancel(); } catch (e) {}
   },

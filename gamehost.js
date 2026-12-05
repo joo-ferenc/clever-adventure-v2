@@ -109,7 +109,11 @@ function runGame(id, band, foreign) {
           Speech.sayParts([...(spoken ? [[spoken, l]] : []), [praise(), lang]]);
           const np = pathProgress(stars, starsEl.classList.contains('compact')); starsEl.replaceWith(np); starsEl = np;
           bubble.calm();
-          rs.later(r.doneDelay, () => { if (stars >= 5) celebrate(); else { roundNo++; nextRound(); } });
+          // the praise is said to the end before the next question starts (at most 8 s more)
+          const advance = () => { if (stars >= 5) celebrate(); else { roundNo++; nextRound(); } };
+          let waited = 0;
+          const waitSpeech = () => { if (Speech.speaking() && waited < 8000) { waited += 100; rs.later(100, waitSpeech); } else advance(); };
+          rs.later(r.doneDelay, waitSpeech);
           return true;
         },
       };
