@@ -64,7 +64,7 @@ function showHome() {
     const p = Store.current;
     if (welcomedFor !== p.id) {
       welcomedFor = p.id;
-      const hello = p.name ? TF('Szia, {0}! Mit játsszunk?', 'Hallo {0}! Was spielen wir?', 'Hi {0}! What shall we play?', p.name) : data().texts.welcome;
+      const hello = p.name && !Speech.recorded(L()) ? TF('Szia, {0}! Mit játsszunk?', 'Hallo {0}! Was spielen wir?', 'Hi {0}! What shall we play?', p.name) : data().texts.welcome;
       colorHintAt = 0;
       if (ColorHint.due(p.id) && Store.remaining() > 0) { ColorHint.shown(p.id); colorHintAt = Date.now(); }
       scope.later(300, () => colorHintAt ? Speech.sayParts([[hello, L()], [colorHintText(), L()]]) : Speech.say(hello));

@@ -1,7 +1,7 @@
 'use strict';
 // Clever Adventure – web version. Task generators and texts come from the Android app's Kotlin code (logic.js).
 const API = logic.hu.feri.cleveradventure;
-const APP_VERSION = '2.2.7';
+const APP_VERSION = '2.2.9';
 
 // ---------------------------------------------------------------- helpers
 function h(tag, props, ...kids) {
@@ -373,6 +373,30 @@ function exitButton(onclick) {
 }
 
 // ---------------------------------------------------------------- speech
+/**
+ * How to speak a text: [{file} or {text, l}]. Runs of sentences with an own recording are played from the file
+ * (longest run first); the sentences without one are joined and read by the speech engine (same as Android).
+ */
+function voicePlan(text, l) {
+  const voice = (typeof VOICE_FILES !== 'undefined' && VOICE_FILES[l]) || {};
+  if (!text) return [];
+  if (voice[text]) return [{ file: voice[text] }];
+  const sents = text.split(/(?<=[.!?…])\s+/).map(x => x.trim()).filter(Boolean);
+  const out = [];
+  for (let i = 0; i < sents.length;) {
+    let hit = false;
+    for (let j = sents.length; j > i; j--) {
+      const f = voice[sents.slice(i, j).join(' ')];
+      if (f) { out.push({ file: f }); i = j; hit = true; break; }
+    }
+    if (!hit) {
+      const last = out[out.length - 1];
+      if (last && !last.file) last.text += ' ' + sents[i]; else out.push({ text: sents[i], l });
+      i++;
+    }
+  }
+  return out;
+}
 const Speech = {
   voices: [],
   init() {
@@ -392,27 +416,47 @@ const Speech = {
   has(l) { return !!this.voice(l); },
   supported() { try { return !!window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function'; } catch (e) { return false; } },
   sayParts(parts, opts = {}) {
-    if (!this.supported() || !parts.length) return;
-    // Safari can drop an utterance queued right after cancel(), so wait a moment when something was playing.
-    const busy = speechSynthesis.speaking || speechSynthesis.pending;
-    speechSynthesis.cancel();
+    if (!parts.length) return;
+    // Hungarian and German: parts with an own recording are played from the file, the rest is read by the engine.
+    const queue = [];
+    for (const [text, l] of parts) if (text) queue.push(...voicePlan(String(text).trim(), l));
+    if (!queue.length) return;
+    const busy = this.audio || (this.supported() && (speechSynthesis.speaking || speechSynthesis.pending));
+    this.stopNow();
     const token = ++this.token;
-    if (busy) setTimeout(() => { if (token === this.token) this.speakNow(parts, opts); }, 80);
-    else this.speakNow(parts, opts);
+    // Safari can drop an utterance queued right after cancel(), so wait a moment when something was playing.
+    const run = () => { if (token === this.token) this.playQueue(queue, opts, token); };
+    if (busy) setTimeout(run, 80); else run();
   },
   token: 0,
-  speakNow(parts, opts) {
-    for (const [text, l] of parts) {
-      if (!text) continue;
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = this.tag(l); const v = this.voice(l); if (v) u.voice = v;
+  audio: null,
+  playQueue(queue, opts, token) {
+    const seg = queue.shift();
+    if (!seg || token !== this.token) return;
+    const next = () => { if (token === this.token) this.playQueue(queue, opts, token); };
+    if (seg.file) {
+      const a = new Audio(seg.file); this.audio = a;
+      let done = false; const fin = () => { if (done) return; done = true; if (this.audio === a) this.audio = null; next(); };
+      a.onended = fin; a.onerror = fin;
+      a.play().catch(fin);
+    } else {
+      if (!this.supported()) { next(); return; }
+      const u = new SpeechSynthesisUtterance(seg.text);
+      u.lang = this.tag(seg.l); const v = this.voice(seg.l); if (v) u.voice = v;
       u.rate = opts.rate || 0.9; u.pitch = opts.pitch || 1.1;
+      u.onend = next; u.onerror = next;
       speechSynthesis.speak(u);
     }
   },
+  stopNow() {
+    if (this.audio) { try { this.audio.pause(); } catch (e) {} this.audio = null; }
+    if (this.supported()) try { speechSynthesis.cancel(); } catch (e) {}
+  },
   say(text, l = L()) { this.sayParts([[text, l]]); },
   calm(text, l = L()) { this.sayParts([[text, l]], { rate: 0.7, pitch: 1.0 }); },
-  stop() { this.token++; if (this.supported()) try { speechSynthesis.cancel(); } catch (e) {} },
+  stop() { this.token++; this.stopNow(); },
+  /** Own recordings exist for this language: a child's name would come from another voice, so it is left out. */
+  recorded(l) { return !!(typeof VOICE_FILES !== 'undefined' && VOICE_FILES[l] && Object.keys(VOICE_FILES[l]).length); },
 };
 
 // ---------------------------------------------------------------- navigation
