@@ -1,7 +1,7 @@
 'use strict';
 // Clever Adventure – web version. Task generators and texts come from the Android app's Kotlin code (logic.js).
 const API = logic.hu.feri.cleveradventure;
-const APP_VERSION = '2.3.0';
+const APP_VERSION = '2.3.1';
 
 // ---------------------------------------------------------------- helpers
 function h(tag, props, ...kids) {
@@ -454,6 +454,12 @@ const Speech = {
   active: false,
   /** Is something being said? (a game waits for this before the next question) */
   speaking() { return this.active || !!this.audio || (this.supported() && (speechSynthesis.speaking || speechSynthesis.pending)); },
+  /** Calls fn once everything has been said (at most maxMs later); not when the screen was left. */
+  whenDone(fn, scope, maxMs = 10000) {
+    let waited = 0;
+    const check = () => { if (scope && scope.dead) return; if (this.speaking() && waited < maxMs) { waited += 100; setTimeout(check, 100); } else fn(); };
+    setTimeout(check, 100);
+  },
   stopNow() {
     this.active = false;
     if (this.audio) { try { this.audio.pause(); } catch (e) {} this.audio = null; }

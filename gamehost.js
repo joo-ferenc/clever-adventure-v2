@@ -16,7 +16,13 @@ function difficultyPicker(id, onPick) {
     const g = game(id);
     const q = id === 'MAZE' ? T('Milyen nehéz legyen a labirintus?', 'Wie schwer soll das Labyrinth sein?', 'How hard should the maze be?')
       : T('Milyen nehéz legyen?', 'Wie schwer soll es sein?', 'How hard should it be?');
-    scope.later(250, () => Speech.say(q));
+    // The question is said to the end before a tap counts; the chosen level is said to the end before the game starts.
+    let ready = false, picking = false;
+    scope.later(250, () => { Speech.say(q); Speech.whenDone(() => { ready = true; }, scope); });
+    const pick = (band, name) => {
+      if (!ready || picking) return;
+      picking = true; Speech.say(name); Speech.whenDone(() => onPick(band), scope);
+    };
     const opts = [['🌱', T('Könnyű', 'Leicht', 'Easy'), '#66BB6A'], ['🌿', T('Közepes', 'Mittel', 'Medium'), '#FFA726'], ['🌳', T('Nehéz', 'Schwer', 'Hard'), '#EF5350']];
     root.append(h('div', { class: 'screen' },
       h('div', { class: 'row' }, roundBtn('🏠', showHome)),
@@ -25,7 +31,7 @@ function difficultyPicker(id, onPick) {
       h('div', { class: 'grow scroll col', style: { alignItems: 'stretch', gap: '14px', paddingTop: '10px' } },
         opts.map(([e, name, color], band) => h('div', {
           class: 'press', style: { height: '104px', borderRadius: '28px', background: color, display: 'flex', alignItems: 'center', gap: '16px', padding: '0 20px', color: '#fff', boxShadow: '0 4px 10px #0003', cursor: 'pointer', flex: 'none' },
-          onclick: () => { Speech.say(name); onPick(band); }
+          onclick: () => pick(band, name)
         }, h('span', { style: { fontSize: '52px' } }, e),
           h('div', null, h('div', { style: { fontSize: '27px', fontWeight: 900 } }, name),
             h('div', { style: { fontSize: '16px', fontWeight: 700, opacity: .9 } }, levelLabel(`${band * 3 + 1}–${band * 3 + 3}`))))))));
@@ -35,13 +41,15 @@ function difficultyPicker(id, onPick) {
 function foreignPicker(onPick) {
   go('pick', (root, scope) => {
     const q = data().texts.pickLanguage;
-    scope.later(250, () => Speech.say(q));
+    // The question is said to the end before a tap counts.
+    let ready = false;
+    scope.later(250, () => { Speech.say(q); Speech.whenDone(() => { ready = true; }, scope); });
     root.append(h('div', { class: 'screen' },
       h('div', { class: 'row' }, roundBtn('🏠', showHome)),
       h('div', { style: { fontSize: '56px', textAlign: 'center' } }, '🗣️'),
       h('div', { class: 'h2', onclick: () => Speech.say(q) }, q),
       h('div', { class: 'grow scroll' }, h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', padding: '6px 2px 12px' } },
-        data().langs.map((x, i) => i === L() ? null : h('div', { class: 'card center press', style: { height: '112px', flexDirection: 'column', cursor: 'pointer' }, onclick: () => onPick(i) },
+        data().langs.map((x, i) => i === L() ? null : h('div', { class: 'card center press', style: { height: '112px', flexDirection: 'column', cursor: 'pointer' }, onclick: () => { if (ready) onPick(i); } },
           h('div', { style: { fontSize: '48px' } }, x.flag), h('b', null, x.name)))))));
   }, { counts: true });
 }
@@ -97,7 +105,12 @@ function runGame(id, band, foreign) {
         touch() { armIdle(); },
         say(text, l = lang) { armIdle(); Speech.say(text, l); },
         repeatPrompt() { armIdle(); speakPrompt(); },
-        wrong(spoken, l = lang) { armIdle(); if (!solved) hadMistake = true; Speech.sayParts([...(spoken ? [[spoken, l]] : []), [tryAgain(), lang]]); },
+        wrong(spoken, l = lang) {
+          armIdle(); if (!solved) hadMistake = true; Speech.sayParts([...(spoken ? [[spoken, l]] : []), [tryAgain(), lang]]);
+          // the "try again" is said to the end before the next tap counts
+          area.style.pointerEvents = 'none';
+          Speech.whenDone(() => { area.style.pointerEvents = ''; }, rs);
+        },
         /** A mistake without the "try again" sentence (the game says its own). */
         mistake() { if (!solved) hadMistake = true; },
         done(spoken, l = lang) {
