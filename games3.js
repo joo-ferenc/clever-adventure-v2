@@ -16,6 +16,13 @@ for (const [t, n] of Object.entries(M_PIC_NAMES)) {
 }
 /** How far above the start rail's line the groove of golyo_rajt lies (board units, 45 = one cell). */
 const START_GROOVE = 4.2;
+/** Where the (square) golyo_rajt picture is drawn, in cells from the piece's top left: x, y, width, height.
+ *  Fitted so the ramp's groove lies on the rail the marble rolls on and the back post stands at the wall. */
+const START_RECT = [-0.0957, 0.0661, 1.1113, 0.9601];
+function startPicBox(p, s) {
+  const cell = MB.C * s, [rx, ry, rw, rh] = START_RECT;
+  return [(p.c + rx) * cell, (p.r + ry) * cell, rw * cell, rh * cell];
+}
 /** Where the basket's front rim starts in golyo_kosar (share of the picture's height from the top). */
 const BASKET_FRONT_TOP = 0.46;
 
@@ -44,6 +51,11 @@ function drawMPiece(g, p, s, alpha = 1) {
     if (p.m === -1) { g.translate(cx, 0); g.scale(-1, 1); g.translate(-cx, 0); }
     g.drawImage(img, cx - side / 2, top, side, side);
     g.restore(); g.save(); g.globalAlpha = alpha;
+  } else if (img && p.t === 'start') {
+    const [left, top, iw, ih] = startPicBox(p, s), cx = (p.c + .5) * C * s;
+    if (p.m === -1) { g.translate(cx, 0); g.scale(-1, 1); g.translate(-cx, 0); }
+    g.drawImage(img, left, top, iw, ih);
+    g.restore(); return;
   } else if (img) {
     const bw = d.w * C * s, bh = d.h * C * s, k = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
     const iw = img.naturalWidth * k, ih = img.naturalHeight * k;
@@ -87,11 +99,10 @@ function drawMarble(g, cx, cy, r) {
 function drawStartFront(g, p, s) {
   const img = mPicReady('start'); if (!img) return;
   const d = MDEFS.start, C = MB.C, seg = d.segs.find(sg => sg[0] !== sg[2]); if (!seg) return;
-  const cell = C * s, bw = d.w * cell, bh = d.h * cell, k = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
-  const iw = img.naturalWidth * k, ih = img.naturalHeight * k, left = p.c * cell + (bw - iw) / 2, top = p.r * cell + (bh - ih);
+  const cell = C * s, [left, top, iw, ih] = startPicBox(p, s);
   const gy = xx => ((p.r + seg[1] + (xx - seg[0]) * (seg[3] - seg[1]) / (seg[2] - seg[0])) * C - START_GROOVE) * s;
   g.save();
-  if (p.m === -1) { g.translate(left + iw / 2, 0); g.scale(-1, 1); g.translate(-(left + iw / 2), 0); }
+  if (p.m === -1) { const cx = (p.c + .5) * cell; g.translate(cx, 0); g.scale(-1, 1); g.translate(-cx, 0); }
   g.beginPath(); g.moveTo(p.c * cell + .15 * cell, gy(.15)); g.lineTo(p.c * cell + seg[2] * cell, gy(seg[2]));
   g.lineTo(p.c * cell + seg[2] * cell, (p.r + d.h) * cell); g.lineTo(p.c * cell + .15 * cell, (p.r + d.h) * cell); g.closePath(); g.clip();
   g.drawImage(img, left, top, iw, ih);
