@@ -22,7 +22,26 @@ const VOICE_FILES = {
 "Könnyű": "hang_hu/alap_018.m4a",
 "Közepes": "hang_hu/alap_019.m4a",
 "Nehéz": "hang_hu/alap_020.m4a",
-"Látod a sárga gombot? Ha megnyomod, kifestheted a játék képeit!": "hang_hu/alap_021.m4a"
+"Látod a sárga gombot? Ha megnyomod, kifestheted a játék képeit!": "hang_hu/alap_021.m4a",
+"Melyik kezdődik ezzel a betűvel: A?": "hang_hu/betuk_001.m4a",
+"Melyik kezdődik ezzel a betűvel: B?": "hang_hu/betuk_002.m4a",
+"Melyik kezdődik ezzel a betűvel: C?": "hang_hu/betuk_003.m4a",
+"Melyik kezdődik ezzel a betűvel: D?": "hang_hu/betuk_004.m4a",
+"Melyik kezdődik ezzel a betűvel: E?": "hang_hu/betuk_005.m4a",
+"Melyik kezdődik ezzel a betűvel: F?": "hang_hu/betuk_006.m4a",
+"Melyik kezdődik ezzel a betűvel: G?": "hang_hu/betuk_007.m4a",
+"Melyik kezdődik ezzel a betűvel: H?": "hang_hu/betuk_008.m4a",
+"Melyik kezdődik ezzel a betűvel: K?": "hang_hu/betuk_009.m4a",
+"Melyik kezdődik ezzel a betűvel: L?": "hang_hu/betuk_010.m4a",
+"Melyik kezdődik ezzel a betűvel: M?": "hang_hu/betuk_011.m4a",
+"Melyik kezdődik ezzel a betűvel: N?": "hang_hu/betuk_012.m4a",
+"Melyik kezdődik ezzel a betűvel: O?": "hang_hu/betuk_013.m4a",
+"Melyik kezdődik ezzel a betűvel: P?": "hang_hu/betuk_014.m4a",
+"Melyik kezdődik ezzel a betűvel: R?": "hang_hu/betuk_015.m4a",
+"Melyik kezdődik ezzel a betűvel: S?": "hang_hu/betuk_016.m4a",
+"Melyik kezdődik ezzel a betűvel: T?": "hang_hu/betuk_017.m4a",
+"Melyik kezdődik ezzel a betűvel: V?": "hang_hu/betuk_018.m4a",
+"Melyik kezdődik ezzel a betűvel: Z?": "hang_hu/betuk_019.m4a"
 },
 "1": {}
 };
